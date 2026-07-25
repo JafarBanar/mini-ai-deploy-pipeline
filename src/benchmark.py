@@ -62,7 +62,7 @@ def benchmark_backend(
     mode: str = "core",
     device: str = "auto",
     precision: str = "fp16",
-    out_json: str = "artifacts/bench.json",
+    out_json: str | None = "artifacts/bench.json",
     telemetry_jsonl: str | None = None,
 ) -> dict[str, Any]:
     sess = create_backend_session(
@@ -178,9 +178,12 @@ def benchmark_backend(
         telemetry_logger.log({"type": "summary", **stats})
         telemetry_logger.close()
 
-    print(json.dumps(stats, indent=2))
-    with open(out_json, "w", encoding="utf-8") as f:
-        json.dump(stats, f, indent=2)
+    # out_json=None runs the benchmark without printing or writing a file, which lets
+    # callers such as precision_matrix.py reuse this exact measurement path in a loop.
+    if out_json:
+        print(json.dumps(stats, indent=2))
+        with open(out_json, "w", encoding="utf-8") as f:
+            json.dump(stats, f, indent=2)
     return stats
 
 
@@ -192,7 +195,7 @@ def benchmark_ort(
     mode: str = "core",
     device: str = "auto",
     precision: str = "fp16",
-    out_json: str = "artifacts/bench.json",
+    out_json: str | None = "artifacts/bench.json",
     telemetry_jsonl: str | None = None,
 ) -> dict[str, Any]:
     return benchmark_backend(

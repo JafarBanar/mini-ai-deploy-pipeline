@@ -5,3 +5,10 @@ onnxscript
 onnxruntime
 numpy
 pytest
+
+# Optional extras. Nothing in the pipeline requires them; both are imported lazily.
+#   onnxconverter-common  -> reference FP16 conversion in src/quantize_fp16.py.
+#                            Without it the built-in graph rewrite is used instead.
+#   matplotlib            -> PNG chart in src/pareto_report.py.
+#                            Without it the ASCII scatter is still rendered.
+# pip install onnxconverter-common matplotlib

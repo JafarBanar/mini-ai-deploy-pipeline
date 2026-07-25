@@ -1,0 +1,245 @@
+{
+  "schema": "precision_matrix/v1",
+  "created_utc": "2026-07-25T15:38:25Z",
+  "checkpoint": "artifacts/model.pt",
+  "dataset": "synthetic",
+  "data_dir": "artifacts/data",
+  "val_samples": 2048,
+  "seed": 43,
+  "mode": "core",
+  "batch_size": 1,
+  "warmup": 50,
+  "iters": 500,
+  "baseline_precision": "fp32",
+  "platform": {
+    "system": "Darwin",
+    "release": "25.5.0",
+    "machine": "arm64",
+    "processor": "arm",
+    "cpu_model": "Apple M3 Pro",
+    "is_arm": true,
+    "python_version": "3.12.12",
+    "cpu_count": 12,
+    "omp_num_threads": "4",
+    "ort_num_threads": null,
+    "onnxruntime_version": "1.28.0",
+    "onnxruntime_available_providers": [
+      "CoreMLExecutionProvider",
+      "AzureExecutionProvider",
+      "CPUExecutionProvider"
+    ],
+    "torch_version": "2.13.0"
+  },
+  "cells": [
+    {
+      "precision": "fp32",
+      "backend": "onnxruntime",
+      "backend_requested": "ort",
+      "backend_extra": {
+        "providers": [
+          "CPUExecutionProvider"
+        ],
+        "device": "cpu"
+      },
+      "model_path": "artifacts/model.onnx",
+      "device": "cpu",
+      "mode": "core",
+      "batch_size": 1,
+      "warmup": 50,
+      "iters": 500,
+      "available": true,
+      "error": null,
+      "latency_ms": {
+        "p50": 0.026583991711959243,
+        "p90": 0.050166602886747604,
+        "p95": 0.059595505445031435,
+        "p99": 0.09596083240467115,
+        "mean": 0.03490546368993819,
+        "min": 0.025415996788069606,
+        "max": 0.15262499800883234
+      },
+      "fps": 28648.81007978871,
+      "dropped_frames": 0,
+      "queue_depth": 0,
+      "model_size_bytes": 548949,
+      "model_size_mb": 0.5235185623168945,
+      "peak_rss_mb": 299.515625,
+      "accuracy": {
+        "dataset": "synthetic",
+        "data_dir": "artifacts/data",
+        "total_samples": 2048,
+        "pytorch_acc": 0.66650390625,
+        "onnx_acc": 0.66650390625,
+        "pred_match_rate": 1.0
+      }
+    },
+    {
+      "precision": "fp16",
+      "backend": "onnxruntime",
+      "backend_requested": "ort",
+      "backend_extra": {
+        "providers": [
+          "CPUExecutionProvider"
+        ],
+        "device": "cpu"
+      },
+      "model_path": "artifacts/model.fp16.onnx",
+      "device": "cpu",
+      "mode": "core",
+      "batch_size": 1,
+      "warmup": 50,
+      "iters": 500,
+      "available": true,
+      "error": null,
+      "latency_ms": {
+        "p50": 0.03599950287025422,
+        "p90": 0.06788749305997044,
+        "p95": 0.07859760444262064,
+        "p99": 0.12499174452386794,
+        "mean": 0.04318378583411686,
+        "min": 0.025792003725655377,
+        "max": 0.18979200103785843
+      },
+      "fps": 23156.839556432806,
+      "dropped_frames": 0,
+      "queue_depth": 0,
+      "model_size_bytes": 275933,
+      "model_size_mb": 0.2631502151489258,
+      "peak_rss_mb": 437.3125,
+      "accuracy": {
+        "dataset": "synthetic",
+        "data_dir": "artifacts/data",
+        "total_samples": 2048,
+        "pytorch_acc": 0.66650390625,
+        "onnx_acc": 0.666015625,
+        "pred_match_rate": 0.99951171875
+      }
+    },
+    {
+      "precision": "int8-dynamic",
+      "backend": "onnxruntime",
+      "backend_requested": "ort",
+      "backend_extra": {
+        "providers": [
+          "CPUExecutionProvider"
+        ],
+        "device": "cpu"
+      },
+      "model_path": "artifacts/model.int8.onnx",
+      "device": "cpu",
+      "mode": "core",
+      "batch_size": 1,
+      "warmup": 50,
+      "iters": 500,
+      "available": true,
+      "error": null,
+      "latency_ms": {
+        "p50": 0.10018699686042964,
+        "p90": 0.17084549472201616,
+        "p95": 0.2015732519794254,
+        "p99": 0.34745809389278287,
+        "mean": 0.11857804606552236,
+        "min": 0.08170799992512912,
+        "max": 0.5260830075712875
+      },
+      "fps": 8433.26427766766,
+      "dropped_frames": 0,
+      "queue_depth": 0,
+      "model_size_bytes": 143258,
+      "model_size_mb": 0.13662147521972656,
+      "peak_rss_mb": 439.984375,
+      "accuracy": {
+        "dataset": "synthetic",
+        "data_dir": "artifacts/data",
+        "total_samples": 2048,
+        "pytorch_acc": 0.66650390625,
+        "onnx_acc": 0.662109375,
+        "pred_match_rate": 0.9619140625
+      }
+    },
+    {
+      "precision": "int8-static",
+      "backend": "onnxruntime",
+      "backend_requested": "ort",
+      "backend_extra": {
+        "providers": [
+          "CPUExecutionProvider"
+        ],
+        "device": "cpu"
+      },
+      "model_path": "artifacts/model.int8.static.onnx",
+      "device": "cpu",
+      "mode": "core",
+      "batch_size": 1,
+      "warmup": 50,
+      "iters": 500,
+      "available": true,
+      "error": null,
+      "latency_ms": {
+        "p50": 0.030708506528753787,
+        "p90": 0.05675419670296833,
+        "p95": 0.06833605366409756,
+        "p99": 0.09450676952837962,
+        "mean": 0.03721999007393606,
+        "min": 0.024416003725491464,
+        "max": 0.22870799875818193
+      },
+      "fps": 26867.282823384394,
+      "dropped_frames": 0,
+      "queue_depth": 0,
+      "model_size_bytes": 145951,
+      "model_size_mb": 0.1391897201538086,
+      "peak_rss_mb": 439.984375,
+      "accuracy": {
+        "dataset": "synthetic",
+        "data_dir": "artifacts/data",
+        "total_samples": 2048,
+        "pytorch_acc": 0.66650390625,
+        "onnx_acc": 0.62890625,
+        "pred_match_rate": 0.845703125
+      }
+    },
+    {
+      "precision": "int8-static-mixed",
+      "backend": "onnxruntime",
+      "backend_requested": "ort",
+      "backend_extra": {
+        "providers": [
+          "CPUExecutionProvider"
+        ],
+        "device": "cpu"
+      },
+      "model_path": "artifacts/model.int8.static.mixed.onnx",
+      "device": "cpu",
+      "mode": "core",
+      "batch_size": 1,
+      "warmup": 50,
+      "iters": 500,
+      "available": true,
+      "error": null,
+      "latency_ms": {
+        "p50": 0.061062506574671715,
+        "p90": 0.11249970120843501,
+        "p95": 0.12759164601447984,
+        "p99": 0.16484175706864335,
+        "mean": 0.0707851963234134,
+        "min": 0.04687499313149601,
+        "max": 0.18520800222177058
+      },
+      "fps": 14127.247672395493,
+      "dropped_frames": 0,
+      "queue_depth": 0,
+      "model_size_bytes": 146915,
+      "model_size_mb": 0.14010906219482422,
+      "peak_rss_mb": 439.984375,
+      "accuracy": {
+        "dataset": "synthetic",
+        "data_dir": "artifacts/data",
+        "total_samples": 2048,
+        "pytorch_acc": 0.66650390625,
+        "onnx_acc": 0.66552734375,
+        "pred_match_rate": 0.9892578125
+      }
+    }
+  ]
+}

@@ -4,7 +4,11 @@ __pycache__/
 artifacts/model.onnx
 artifacts/model.onnx.data
 artifacts/model.int8.onnx
+artifacts/model.int8.static.onnx
+artifacts/model.int8.static.mixed.onnx
+artifacts/model.fp16.onnx
 artifacts/bench.json
+artifacts/bench_arm.json
 artifacts/bench_fp32.json
 artifacts/bench_int8.json
 artifacts/bench_compare.json
@@ -17,6 +21,10 @@ artifacts/bench_ort_jetson.json
 artifacts/backend_compare.json
 artifacts/bench_x86.json
 artifacts/x86_vs_jetson_compare.json
+artifacts/x86_vs_arm_compare.json
 artifacts/trtexec.log
 artifacts/model.pt
 artifacts/data/
+artifacts/precision_matrix_ci.json
+reports/precision_matrix_ci.md
+reports/accuracy_vs_latency_ci.md
