@@ -10,11 +10,24 @@ import time
 from typing import Any
 
 try:
-    from .accuracy_compare import compare_accuracy  # type: ignore[attr-defined]
     from .benchmark import benchmark_backend  # type: ignore[attr-defined]
 except ImportError:
-    from accuracy_compare import compare_accuracy
     from benchmark import benchmark_backend
+
+
+def _load_compare_accuracy():
+    """Import compare_accuracy on demand.
+
+    accuracy_compare pulls in torch and onnxruntime. Importing it at module
+    level would make every consumer of this module — including the schema
+    validator used by pareto_report — require the full training stack just to
+    read a JSON artifact.
+    """
+    try:
+        from .accuracy_compare import compare_accuracy  # type: ignore[attr-defined]
+    except ImportError:
+        from accuracy_compare import compare_accuracy
+    return compare_accuracy
 
 
 MATRIX_SCHEMA = "precision_matrix/v1"
@@ -344,6 +357,7 @@ def run_matrix(
                 if measure_accuracy:
                     if model_path not in accuracy_cache:
                         try:
+                            compare_accuracy = _load_compare_accuracy()
                             accuracy_cache[model_path] = compare_accuracy(
                                 checkpoint_path=checkpoint_path,
                                 onnx_path=model_path,
