@@ -244,8 +244,8 @@ GATE=0 ./scripts/run_precision_pipeline.sh
 # QOperator instead of QDQ, more calibration data, longer benchmark
 QUANT_FORMAT=qoperator CALIB_SAMPLES=1024 WARMUP=50 ITERS=500 ./scripts/run_precision_pipeline.sh
 
-# skip the mixed-precision variant
-EXCLUDE_NODES= ./scripts/run_precision_pipeline.sh
+# leave the mixed-precision variant out of the matrix
+PRECISIONS=fp32,fp16,int8-dynamic,int8-static ./scripts/run_precision_pipeline.sh
 ```
 
 ## Run whole pipeline with one command
@@ -360,7 +360,8 @@ consume.
 ## Accuracy vs latency
 
 Real numbers, produced by `./scripts/run_precision_pipeline.sh` on the machine described
-below. Reproduce with the commands in steps 10-12. The committed artifact is
+below. The script's defaults are smaller than this run; to repeat it, set
+`EPOCHS=25 WARMUP=50 ITERS=500 VAL_SAMPLES=2048` on a clean `artifacts/` model. The committed artifact is
 `artifacts/precision_matrix.json`, and the generated report is
 `reports/accuracy_vs_latency.md`.
 
@@ -402,9 +403,7 @@ arithmetic saves. Batching does not rescue it either; the same matrix at batch 3
 So on this target the correct conclusion is: **quantization buys 3.8x model size, not
 speed.** Quantization pays for itself on latency when the model is large enough to be
 memory-bandwidth bound, or when the target has dedicated INT8 hardware (Hexagon/NPU,
-Jetson DLA, TensorRT INT8) rather than a well-optimised FP32 NEON path. Publishing a
-speedup number that this hardware did not produce would be the easier thing to do and the
-wrong one.
+Jetson DLA, TensorRT INT8) rather than a well-optimised FP32 NEON path.
 
 ### The accuracy gate is doing its job
 
@@ -544,6 +543,9 @@ Defaults use p95 regression gates (`THRESHOLD_ORT=1.10`, `THRESHOLD_TRT=1.10`) a
 - `artifacts/baseline_jetson_ort.json`
 - `artifacts/baseline_trt.json`
 
+The committed versions of these two files hold round placeholder numbers, not
+measurements. Replace them with a run from your own device before relying on the gate.
+
 Compare x86 and Jetson with the same benchmark config:
 
 ```bash
@@ -570,7 +572,7 @@ gh api repos/JafarBanar/mini-ai-deploy-pipeline/actions/runners
 
 ## ROS2 node package
 
-`ros2_node/` is a proper ROS2 Python package (`edge_inference_node`) with a launch file.
+`ros2_node/` is a ROS2 Python package (`edge_inference_node`) with a launch file.
 
 From a ROS2 workspace root:
 
@@ -579,6 +581,7 @@ mkdir -p src
 rsync -a <path-to-this-repo>/ros2_node/ src/edge_inference_node/
 colcon build --packages-select edge_inference_node
 source install/setup.bash
+export PYTHONPATH=<path-to-this-repo>/src:$PYTHONPATH   # the node imports the backends from here
 ros2 launch edge_inference_node inference.launch.py backend:=ort model_path:=<abs-path-to-model.onnx>
 ```
 
@@ -618,38 +621,6 @@ Nightly self-hosted Jetson workflow:
 .github/workflows/jetson-nightly.yml
 ```
 
-Nightly Jetson runs ORT and TensorRT benchmarks on-device via `deploy/jetson/run_backend_matrix.sh` with p95 gates.
-
-## GitHub CLI token fix
-
-If `gh auth status` says token is invalid:
-
-```bash
-gh auth login -h github.com
-gh auth status
-```
-
-## Connection issue and SSH setup
-
-If `gh` says token invalid in one terminal but valid in another, usually one of these is different:
-
-- shell session/environment
-- keychain access
-- network route (VPN/proxy/firewall)
-
-Check:
-
-```bash
-which gh
-gh --version
-gh auth status
-```
-
-Switch git remote to SSH:
-
-```bash
-git remote set-url origin git@github.com:JafarBanar/mini-ai-deploy-pipeline.git
-git remote -v
-ssh -T git@github.com
-git push
-```
+It is set up to run ORT and TensorRT benchmarks on a self-hosted Jetson via
+`deploy/jetson/run_backend_matrix.sh` with p95 gates. No run of this workflow has
+completed on GitHub so far.
