@@ -11,6 +11,7 @@ mkdir -p src
 rsync -a <repo>/ros2_node/ src/edge_inference_node/
 colcon build --packages-select edge_inference_node
 source install/setup.bash
+export PYTHONPATH=<repo>/src:$PYTHONPATH   # the node imports the backends from here
 ros2 launch edge_inference_node inference.launch.py backend:=ort model_path:=<abs-path-to-model.onnx>
 ```
 
